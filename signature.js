@@ -15,6 +15,15 @@
   const linkStyle = "color:#295c30;text-decoration:underline;";
   const layout = 'role="presentation" cellpadding="0" cellspacing="0" border="0"';
   const zero = "margin:0;padding:0;";
+  const socialLinks = [
+    { label: "Facebook", url: "https://www.facebook.com/aertsactionbike" },
+    { label: "Instagram", url: "https://www.instagram.com/aertsactionbike/" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/company/93168017/" }
+  ];
+  const confidentialityNotice = "* Dit e-mailbericht en alle documenten die ermee verzonden worden, "
+    + "zijn vertrouwelijk en uitsluitend voor gebruik door de persoon of de onderneming waaraan ze geadresseerd zijn. "
+    + "Indien deze e-mail verkeerdelijk bij u terechtkomt, gelieve de afzender te verwittigen "
+    + "en deze bestanden van uw computer te verwijderen.";
   const greeting = "Fijne feestdagen en een mooi fietsjaar!";
   const closure = [
     "Donderdag 24 december 2026 sluiten we om 14.00 uur.",
@@ -49,23 +58,24 @@
       ? new URL("./assets/", location.href).href : rawAssets;
   }
 
-  function campaignPhoto(assets) {
-    return '<img src="' + escapeText(assets + "wintergroet.jpg") + '" alt="" width="68" height="84" '
-      + 'style="display:block;width:68px;height:84px;border:0;">';
+  function socialButtons() {
+    const style = font + "display:inline-block;background-color:#edf3e8;border:solid #edf3e8;"
+      + "border-width:5px 7px;border-radius:4px;color:#245431;font-size:12px;line-height:16px;"
+      + "font-weight:bold;text-decoration:none;white-space:nowrap;";
+    return socialLinks.map(({ label, url }) =>
+      '<a href="' + url + '" style="' + style + '">' + label + '</a>'
+    ).join(" ");
   }
 
-  function seasonalBlock(assets) {
+  function seasonalBlock() {
     const small = font + "color:#243b2b;font-size:13px;line-height:18px;mso-line-height-rule:at-least;";
     return '<table ' + layout + ' width="100%" style="border-collapse:collapse;width:100%;margin-top:0;">'
-      + '<tr><td bgcolor="#f0f4e9" style="border-left:4px solid #65b32e;background-color:#f0f4e9;padding:11px 12px;">'
-      + '<table ' + layout + ' width="100%" style="border-collapse:collapse;width:100%;">'
-      + '<tr><td valign="top" style="' + small + 'vertical-align:top;overflow-wrap:anywhere;">'
+      + '<tr><td bgcolor="#f0f4e9" style="border-left:4px solid #65b32e;background-color:#f0f4e9;padding:11px 12px;overflow-wrap:anywhere;">'
       + '<p style="' + zero + font + 'color:#173b28;font-weight:700;font-size:16px;line-height:20px;margin-bottom:5px;">' + greeting + '</p>'
       + '<p style="' + zero + small + '">Donderdag 24 december 2026 sluiten we om <strong>14.00&nbsp;uur</strong>.</p>'
       + '<p style="' + zero + small + '">' + closure[1] + '</p>'
-      + '<p style="' + zero + small + '"><strong>Dinsdag 5 januari 2027</strong> zijn we weer open.</p></td>'
-      + '<td width="78" valign="top" align="right" style="width:78px;padding-left:9px;vertical-align:top;text-align:right;">'
-      + campaignPhoto(assets) + '</td></tr></table></td></tr></table>';
+      + '<p style="' + zero + small + '"><strong>Dinsdag 5 januari 2027</strong> zijn we weer open.</p>'
+      + '</td></tr></table>';
   }
 
   function render(profile, season, assets = publicAssets()) {
@@ -91,7 +101,11 @@
       + (contact.length ? '<p style="' + zero + base + '">' + contact.join(' <span style="color:#70806f;"> · </span> ') + '</p>' : '')
       + '<p style="' + zero + base + '">' + shop.street + ', ' + shop.town + '</p>'
       + '<p style="' + zero + base + '"><a href="' + shop.website + '" style="' + linkStyle + '">www.aertsactionbike.be</a></p></td></tr>'
-      + (season ? '<tr><td style="padding:13px 0 0;">' + seasonalBlock(assets) + '</td></tr>' : '')
+      + '<tr><td style="' + font + 'padding:9px 0 0;line-height:30px;">' + socialButtons() + '</td></tr>'
+      + (season ? '<tr><td style="padding:13px 0 0;">' + seasonalBlock() + '</td></tr>' : '')
+      + '<tr><td style="padding:12px 0 0;"><p style="' + zero + font
+      + 'font-size:11px;line-height:16px;mso-line-height-rule:at-least;font-style:italic;color:#566359;">'
+      + escapeText(confidentialityNotice) + '</p></td></tr>'
       + '</table>';
   }
 
@@ -100,7 +114,9 @@
       [profile.role, shop.name].filter(Boolean).join(" · "),
       [profile.email, profile.phone].filter(Boolean).join(" · "),
       shop.street + ", " + shop.town, shop.website];
+    lines.push("", ...socialLinks.map(({ label, url }) => label + " · " + url));
     if (season) lines.push("", greeting, ...closure);
+    lines.push("", confidentialityNotice);
     return lines.join("\n");
   }
 
