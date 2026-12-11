@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122f26">
+  <title>Handtekeningmaker · Aerts Action Bike</title>
+  <link rel="icon" href="./assets/aerts.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./signature.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.3"/><path d="M2.5 20v-1.6c0-3.1 3-5.3 6.5-5.3s6.5 2.2 6.5 5.3V20M15.5 5.3a3 3 0 0 1 0 5.6M17.5 14c2.4.7 4 2.4 4 4.5V20"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 0 1 5.5.6c0 2-2.8 2.2-2.8 4.2"/><circle cx="12" cy="17" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v3.5m-5 0h10"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3 10h18m-13 5h4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <img class="brand-mark" src="./assets/aerts.svg" alt="Aerts Action Bike" width="118" height="46">
+      <span class="tool-group">Teamtools</span>
+      <nav class="head-actions" aria-label="Hulpmiddelen">
+        <button id="profiles-button" class="button button-outline" type="button" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-people"/></svg> Profielen <span class="count" id="profile-count">0</span>
+        </button>
+        <button id="help-button" class="button button-quiet" type="button" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#i-help"/></svg><span>Uitleg</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-photo" aria-hidden="true"><img src="./assets/winterrit.webp" alt=""></div>
+      <div class="hero-copy">
+        <h1 id="page-title">Handtekeningmaker</h1>
+        <p>Maak je persoonlijke Aerts-handtekening voor elke mail.</p>
+      </div>
+    </section>
+    <noscript><p class="notice">Zet JavaScript aan om je gegevens in te vullen en je handtekening te maken.</p></noscript>
+    <div class="workbench">
+      <section class="panel editor" aria-labelledby="editor-heading">
+        <h2 id="editor-heading">Jouw gegevens</h2>
+        <form id="employee-form" autocomplete="off">
+          <div class="fields">
+            <label for="full-name">Volledige naam <span class="required" aria-hidden="true">*</span></label>
+            <input id="full-name" name="name" type="text" placeholder="Voornaam en achternaam" maxlength="90" required>
+            <label for="job-title">Functie <span class="optional">optioneel</span></label>
+            <input id="job-title" name="role" type="text" placeholder="Bijv. verkoopadviseur" maxlength="90">
+            <label for="work-email">E-mailadres <span class="required" aria-hidden="true">*</span></label>
+            <input id="work-email" name="email" type="email" value="info@aertsactionbike.be" maxlength="150" spellcheck="false" required>
+            <label for="work-phone">Telefoonnummer <span class="optional">optioneel</span></label>
+            <input id="work-phone" name="phone" type="tel" value="03 666 97 01" maxlength="35">
+          </div>
+          <div class="campaign-setting">
+            <label for="season" class="switch-label">
+              <span class="campaign-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+              <span class="switch-copy"><strong>Eindejaarsblok</strong><small>Feestwens en sluitingsuren</small></span>
+              <input id="season" class="switch-input" role="switch" type="checkbox">
+              <span aria-hidden="true" class="switch-track"></span>
+            </label>
+          </div>
+          <button class="button button-outline save-profile" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg>Profiel opslaan</button>
+          <p id="save-status" class="form-status" role="status">Op dit toestel bewaard.</p>
+        </form>
+      </section>
+      <section class="panel preview-panel" aria-labelledby="preview-heading">
+        <div class="panel-head">
+          <h2 id="preview-heading">Voorbeeld</h2>
+          <div class="view-switch" role="group" aria-label="Breedte van het voorbeeld">
+            <button type="button" id="desktop-view" aria-label="Desktopvoorbeeld" title="Desktopvoorbeeld" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></button>
+            <button type="button" id="mobile-view" aria-label="Mobiel voorbeeld" title="Mobiel voorbeeld" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-mobile"/></svg></button>
+          </div>
+        </div>
+        <div class="preview-stage">
+          <div class="mail-paper" id="paper">
+            <div class="mail-bar"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>Nieuw bericht</span></div>
+            <div class="signature-host" id="preview" aria-label="Voorbeeld van je e-mailhandtekening"></div>
+          </div>
+        </div>
+        <div class="export-actions">
+          <button type="button" id="copy-button" class="button button-primary"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Kopieer handtekening</button>
+          <button type="button" id="download-button" class="button button-outline"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download HTML</button>
+        </div>
+        <p class="action-status" id="action-status" role="status">Plak de gekopieerde handtekening in je mailprogramma.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="profiles-dialog" aria-labelledby="profiles-title">
+    <div class="dialog-body">
+      <div class="dialog-head"><h2 id="profiles-title">Bewaarde profielen</h2><button class="icon-button" data-close type="button" aria-label="Sluiten"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <p class="dialog-intro">Deze profielen zijn beschikbaar in deze browser op dit toestel.</p>
+      <ul class="profile-list" id="profile-list"></ul>
+      <p id="empty-profiles">Nog geen profielen. Vul je gegevens in en kies <strong>Profiel opslaan</strong>.</p>
+      <p id="profile-status" class="action-status" role="status"></p>
+      <button id="new-profile" class="button button-primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Nieuw profiel</button>
+    </div>
+  </dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-body">
+      <div class="dialog-head"><h2 id="help-title">Handtekening instellen</h2><button class="icon-button" data-close type="button" aria-label="Sluiten"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <ol class="help-list">
+        <li>Vul je gegevens in en controleer het voorbeeld. Met <strong>Eindejaarsblok</strong> voeg je de feestwens en de winkeluren toe.</li>
+        <li>Kies <strong>Kopieer handtekening</strong>. Open in het nieuwe Outlook <strong>Instellingen → Accounts → Handtekeningen</strong>. In klassiek Outlook kies je in een nieuw bericht <strong>Bericht → Handtekening → Handtekeningen</strong>.</li>
+        <li>Kies je werkaccount, plak de handtekening met opmaak en sla ze op. Stel ze naar wens in voor nieuwe berichten en antwoorden.</li>
+      </ol>
+      <p class="help-note">Bij de heropening op 5 januari kopieer je de gewone handtekening opnieuw naar je mailprogramma.</p>
+      <a class="source-link" href="https://support.microsoft.com/nl-nl/outlook/mail/how-to-add-and-change-an-email-signature-in-outlook" target="_blank" rel="noopener noreferrer">Uitleg van Microsoft ↗</a>
+    </div>
+  </dialog>
+  <dialog id="manual-dialog" aria-labelledby="manual-title">
+    <div class="dialog-body">
+      <div class="dialog-head"><h2 id="manual-title">Handmatig kopiëren</h2><button class="icon-button" data-close type="button" aria-label="Sluiten"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <p class="dialog-intro">Kopieer de geselecteerde handtekening met Ctrl+C, ⌘C of via het selectiemenu en plak ze in je mailprogramma.</p>
+      <div id="manual-preview" tabindex="0"></div>
+      <button type="button" id="select-manual" class="button button-outline">Selecteer handtekening</button>
+    </div>
+  </dialog>
+</body>
+</html>
