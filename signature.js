@@ -12,7 +12,8 @@
   });
   const rawAssets = "https://raw.githubusercontent.com/warrevdm/footermail/main/assets/";
   const font = "font-family:Arial,Helvetica,sans-serif;";
-  const linkStyle = "color:#295c30;text-decoration:underline;";
+  const bodyType = font + "font-size:17px;line-height:24px;mso-line-height-rule:at-least;";
+  const linkStyle = bodyType + "color:#295c30;text-decoration:underline;";
   const layout = 'role="presentation" cellpadding="0" cellspacing="0" border="0"';
   const zero = "margin:0;padding:0;";
   const socialLinks = [
@@ -60,7 +61,7 @@
 
   function socialButtons() {
     const style = font + "display:inline-block;background-color:#edf3e8;border:solid #edf3e8;"
-      + "border-width:5px 7px;border-radius:4px;color:#245431;font-size:12px;line-height:16px;"
+      + "border-width:6px 9px;border-radius:4px;color:#245431;font-size:14px;line-height:19px;"
       + "font-weight:bold;text-decoration:none;white-space:nowrap;";
     return socialLinks.map(({ label, url }) =>
       '<a href="' + url + '" style="' + style + '">' + label + '</a>'
@@ -68,10 +69,10 @@
   }
 
   function seasonalBlock() {
-    const small = font + "color:#243b2b;font-size:13px;line-height:18px;mso-line-height-rule:at-least;";
+    const small = font + "color:#243b2b;font-size:15px;line-height:21px;mso-line-height-rule:at-least;";
     return '<table ' + layout + ' width="100%" style="border-collapse:collapse;width:100%;margin-top:0;">'
-      + '<tr><td bgcolor="#f0f4e9" style="border-left:4px solid #65b32e;background-color:#f0f4e9;padding:11px 12px;overflow-wrap:anywhere;">'
-      + '<p style="' + zero + font + 'color:#173b28;font-weight:700;font-size:16px;line-height:20px;margin-bottom:5px;">' + greeting + '</p>'
+      + '<tr><td bgcolor="#f0f4e9" style="border-left:4px solid #65b32e;background-color:#f0f4e9;padding:12px 14px;overflow-wrap:anywhere;">'
+      + '<p style="' + zero + font + 'color:#173b28;font-weight:700;font-size:19px;line-height:24px;margin-bottom:5px;">' + greeting + '</p>'
       + '<p style="' + zero + small + '">Donderdag 24 december 2026 sluiten we om <strong>14.00&nbsp;uur</strong>.</p>'
       + '<p style="' + zero + small + '">' + closure[1] + '</p>'
       + '<p style="' + zero + small + '"><strong>Dinsdag 5 januari 2027</strong> zijn we weer open.</p>'
@@ -86,25 +87,28 @@
     const phone = telephone(profile.phone);
     const contact = [];
     if (profile.email) contact.push('<a href="' + escapeText(mailto) + '" style="' + linkStyle + 'word-break:break-all;">' + email + '</a>');
-    if (profile.phone) contact.push(phone ? '<a href="tel:' + phone + '" style="' + linkStyle + '">' + escapeText(profile.phone) + '</a>' : escapeText(profile.phone));
-    const base = font + "color:#26352c;font-size:14px;line-height:20px;mso-line-height-rule:at-least;";
-    return '<table lang="nl-BE" ' + layout + ' width="100%" style="width:100%;max-width:510px;border-collapse:collapse;text-align:left;' + base + '">'
-      + '<tr><td style="' + base + 'padding:0 0 9px;">Sportieve groeten,</td></tr>'
-      + '<tr><td><table ' + layout + ' width="100%" style="width:100%;border-collapse:collapse;">'
-      + '<tr><td valign="middle" style="vertical-align:middle;padding:0 10px 0 0;word-break:break-word;overflow-wrap:anywhere;">'
-      + '<p style="' + zero + font + 'font-size:21px;line-height:25px;font-weight:700;color:#14372a;">' + name + '</p>'
-      + '<p style="' + zero + base + 'color:#52634f;">' + role + shop.name + '</p></td>'
-      + '<td width="88" align="right" valign="middle" style="width:88px;vertical-align:middle;text-align:right;">'
-      + '<a href="' + shop.website + '"><img src="' + escapeText(assets + "aerts-logo.png") + '" alt="Aerts Action Bike" width="88" height="34" '
-      + 'style="display:block;width:88px;height:34px;border:0;"></a></td></tr></table></td></tr>'
-      + '<tr><td style="' + base + 'padding:11px 0 0;overflow-wrap:anywhere;">'
+    if (profile.phone) contact.push(phone ? '<a href="tel:' + phone + '" style="' + linkStyle + 'display:inline-block;max-width:100%;">' + escapeText(profile.phone) + '</a>' : escapeText(profile.phone));
+    const base = bodyType + "color:#26352c;";
+    return '<table lang="nl-BE" ' + layout + ' width="600" style="width:600px;max-width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;' + base + '">'
+      + '<tr><td style="' + base + 'padding:0 0 12px;">Sportieve groeten,</td></tr>'
+      + '<tr><td style="font-size:0;line-height:0;">'
+      + '<!--[if mso]><table ' + layout + '><tr><td width="176" valign="middle"><![endif]-->'
+      + '<a href="' + shop.website + '" style="display:inline-block;vertical-align:middle;max-width:100%;box-sizing:border-box;padding:3px 20px 5px 0;">'
+      + '<img src="' + escapeText(assets + "aerts-logo.png") + '" alt="Aerts Action Bike" width="156" height="60" '
+      + 'style="display:block;width:156px;max-width:100%;height:auto;border:0;"></a>'
+      + '<!--[if mso]></td><td valign="middle"><![endif]-->'
+      + '<div style="display:inline-block;vertical-align:middle;max-width:100%;padding:3px 0;word-break:break-word;overflow-wrap:anywhere;">'
+      + '<p style="' + zero + font + 'font-size:28px;line-height:33px;font-weight:700;color:#14372a;">' + name + '</p>'
+      + '<p style="' + zero + base + 'color:#52634f;">' + role + shop.name + '</p></div>'
+      + '<!--[if mso]></td></tr></table><![endif]--></td></tr>'
+      + '<tr><td style="' + base + 'padding:12px 0 0;overflow-wrap:anywhere;">'
       + (contact.length ? '<p style="' + zero + base + '">' + contact.join(' <span style="color:#70806f;"> · </span> ') + '</p>' : '')
       + '<p style="' + zero + base + '">' + shop.street + ', ' + shop.town + '</p>'
       + '<p style="' + zero + base + '"><a href="' + shop.website + '" style="' + linkStyle + '">www.aertsactionbike.be</a></p></td></tr>'
-      + '<tr><td style="' + font + 'padding:9px 0 0;line-height:30px;">' + socialButtons() + '</td></tr>'
+      + '<tr><td style="' + font + 'padding:10px 0 0;line-height:36px;">' + socialButtons() + '</td></tr>'
       + (season ? '<tr><td style="padding:13px 0 0;">' + seasonalBlock() + '</td></tr>' : '')
       + '<tr><td style="padding:12px 0 0;"><p style="' + zero + font
-      + 'font-size:11px;line-height:16px;mso-line-height-rule:at-least;font-style:italic;color:#566359;">'
+      + 'font-size:12px;line-height:17px;mso-line-height-rule:at-least;font-style:italic;color:#566359;">'
       + escapeText(confidentialityNotice) + '</p></td></tr>'
       + '</table>';
   }
