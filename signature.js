@@ -12,7 +12,7 @@
   });
   const rawAssets = "https://raw.githubusercontent.com/warrevdm/footermail/main/assets/";
   const font = "font-family:Arial,Helvetica,sans-serif;";
-  const bodyType = font + "font-size:17px;line-height:24px;mso-line-height-rule:at-least;";
+  const bodyType = font + "font-size:12pt;line-height:16.5pt;mso-line-height-rule:at-least;";
   const linkStyle = bodyType + "color:#295c30;text-decoration:underline;";
   const layout = 'role="presentation" cellpadding="0" cellspacing="0" border="0"';
   const zero = "margin:0;padding:0;";
@@ -60,8 +60,8 @@
   }
 
   function socialButtons() {
-    const style = font + "display:inline-block;background-color:#edf3e8;border:solid #edf3e8;"
-      + "border-width:6px 9px;border-radius:4px;color:#245431;font-size:14px;line-height:19px;"
+    const style = bodyType + "display:inline-block;background-color:#edf3e8;border:solid #edf3e8;"
+      + "border-width:6px 9px;border-radius:4px;color:#245431;"
       + "font-weight:bold;text-decoration:none;white-space:nowrap;";
     return socialLinks.map(({ label, url }) =>
       '<a href="' + url + '" style="' + style + '">' + label + '</a>'
@@ -69,13 +69,13 @@
   }
 
   function seasonalBlock() {
-    const small = font + "color:#243b2b;font-size:15px;line-height:21px;mso-line-height-rule:at-least;";
+    const text = bodyType + "color:#243b2b;";
     return '<table ' + layout + ' width="100%" style="border-collapse:collapse;width:100%;margin-top:0;">'
       + '<tr><td bgcolor="#f0f4e9" style="border-left:4px solid #65b32e;background-color:#f0f4e9;padding:12px 14px;overflow-wrap:anywhere;">'
-      + '<p style="' + zero + font + 'color:#173b28;font-weight:700;font-size:19px;line-height:24px;margin-bottom:5px;">' + greeting + '</p>'
-      + '<p style="' + zero + small + '">Donderdag 24 december 2026 sluiten we om <strong>14.00&nbsp;uur</strong>.</p>'
-      + '<p style="' + zero + small + '">' + closure[1] + '</p>'
-      + '<p style="' + zero + small + '"><strong>Dinsdag 5 januari 2027</strong> zijn we weer open.</p>'
+      + '<p style="' + zero + bodyType + 'color:#173b28;font-weight:700;margin-bottom:5px;">' + greeting + '</p>'
+      + '<p style="' + zero + text + '">Donderdag 24 december 2026 sluiten we om <strong>14.00&nbsp;uur</strong>.</p>'
+      + '<p style="' + zero + text + '">' + closure[1] + '</p>'
+      + '<p style="' + zero + text + '"><strong>Dinsdag 5 januari 2027</strong> zijn we weer open.</p>'
       + '</td></tr></table>';
   }
 
@@ -96,7 +96,7 @@
       + '<img src="' + escapeText(assets + "aerts-logo.png") + '" alt="Aerts Action Bike" width="156" height="60" '
       + 'style="display:block;width:156px;max-width:100%;height:auto;border:0;"></a></td></tr>'
       + '<tr><td align="left" style="word-break:break-word;overflow-wrap:anywhere;">'
-      + '<p style="' + zero + font + 'font-size:28px;line-height:33px;font-weight:700;color:#14372a;">' + name + '</p>'
+      + '<p style="' + zero + bodyType + 'font-weight:700;color:#14372a;">' + name + '</p>'
       + '<p style="' + zero + base + 'color:#52634f;">' + role + shop.name + '</p></td></tr>'
       + '<tr><td style="' + base + 'padding:12px 0 0;overflow-wrap:anywhere;">'
       + (contact.length ? '<p style="' + zero + base + '">' + contact.join(' <span style="color:#70806f;"> · </span> ') + '</p>' : '')
@@ -105,7 +105,7 @@
       + '<tr><td style="' + font + 'padding:10px 0 0;line-height:36px;">' + socialButtons() + '</td></tr>'
       + (season ? '<tr><td style="padding:13px 0 0;">' + seasonalBlock() + '</td></tr>' : '')
       + '<tr><td style="padding:12px 0 0;"><p style="' + zero + font
-      + 'font-size:12px;line-height:17px;mso-line-height-rule:at-least;font-style:italic;color:#566359;">'
+      + 'font-size:9pt;line-height:17px;mso-line-height-rule:at-least;font-style:italic;color:#566359;">'
       + escapeText(confidentialityNotice) + '</p></td></tr>'
       + '</table>';
   }
