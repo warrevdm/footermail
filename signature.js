@@ -26,6 +26,7 @@
     + "zijn vertrouwelijk en uitsluitend voor gebruik door de persoon of de onderneming waaraan ze geadresseerd zijn. "
     + "Indien deze e-mail verkeerdelijk bij u terechtkomt, gelieve de afzender te verwittigen "
     + "en deze bestanden van uw computer te verwijderen.";
+  const winterTitle = "Een korte winterstop.";
   const greeting = "Fijne feestdagen en een mooi fietsjaar!";
   const closure = [
     "Donderdag 24 december 2026 sluiten we om 14.00 uur.",
@@ -69,10 +70,15 @@
     return '<table ' + layout + ' style="border-collapse:collapse;"><tr>' + cells + '</tr></table>';
   }
 
-  function seasonalBlock() {
+  function seasonalBlock(assets) {
     const text = bodyType + "color:#243b2b;";
-    return '<table ' + layout + ' width="100%" style="border-collapse:collapse;width:100%;margin-top:0;">'
-      + '<tr><td bgcolor="#f0f4e9" style="border-left:4px solid #65b32e;background-color:#f0f4e9;padding:12px 14px;overflow-wrap:anywhere;">'
+    return '<table ' + layout + ' width="100%" style="width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;">'
+      + '<tr><td valign="middle" bgcolor="#133428" style="background-color:#133428;padding:9px 6px 9px 14px;">'
+      + '<p style="' + zero + bodyType + 'color:#ffffff;font-weight:700;">' + winterTitle + '</p></td>'
+      + '<td width="80" align="right" valign="bottom" bgcolor="#133428" style="width:80px;padding:0;background-color:#133428;line-height:0;">'
+      + '<img src="' + escapeText(assets + "winterwiel.png") + '" alt="" role="presentation" width="80" height="89" '
+      + 'style="display:block;width:80px;max-width:100%;height:auto;border:0;"></td></tr>'
+      + '<tr><td colspan="2" bgcolor="#f0f4e9" style="border-left:4px solid #65b32e;background-color:#f0f4e9;padding:12px 14px;overflow-wrap:anywhere;">'
       + '<p style="' + zero + bodyType + 'color:#173b28;font-weight:700;margin-bottom:5px;">' + greeting + '</p>'
       + '<p style="' + zero + text + '">Donderdag 24 december 2026 sluiten we om <strong>14.00&nbsp;uur</strong>.</p>'
       + '<p style="' + zero + text + '">' + closure[1] + '</p>'
@@ -104,7 +110,7 @@
       + '<p style="' + zero + base + '">' + shop.street + ', ' + shop.town + '</p>'
       + '<p style="' + zero + base + '"><a href="' + shop.website + '" style="' + linkStyle + '">www.aertsactionbike.be</a></p></td></tr>'
       + '<tr><td style="padding:10px 0 0;">' + socialButtons(assets) + '</td></tr>'
-      + (season ? '<tr><td style="padding:13px 0 0;">' + seasonalBlock() + '</td></tr>' : '')
+      + (season ? '<tr><td style="padding:13px 0 0;">' + seasonalBlock(assets) + '</td></tr>' : '')
       + '<tr><td style="padding:12px 0 0;"><p style="' + zero + font
       + 'font-size:9pt;line-height:17px;mso-line-height-rule:at-least;font-style:italic;color:#566359;">'
       + escapeText(confidentialityNotice) + '</p></td></tr>'
@@ -117,7 +123,7 @@
       [profile.email, profile.phone].filter(Boolean).join(" · "),
       shop.street + ", " + shop.town, shop.website];
     lines.push("", ...socialLinks.map(({ label, url }) => label + " · " + url));
-    if (season) lines.push("", greeting, ...closure);
+    if (season) lines.push("", winterTitle, greeting, ...closure);
     lines.push("", confidentialityNotice);
     return lines.join("\n");
   }
