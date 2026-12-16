@@ -16,10 +16,11 @@
   const linkStyle = bodyType + "color:#295c30;text-decoration:underline;";
   const layout = 'role="presentation" cellpadding="0" cellspacing="0" border="0"';
   const zero = "margin:0;padding:0;";
+  // The PNGs are Mailchimp's 96px Social Follow icons.
   const socialLinks = [
-    { label: "Facebook", url: "https://www.facebook.com/aertsactionbike" },
-    { label: "Instagram", url: "https://www.instagram.com/aertsactionbike/" },
-    { label: "LinkedIn", url: "https://www.linkedin.com/company/93168017/" }
+    { label: "Facebook", icon: "facebook.png", url: "https://www.facebook.com/aertsactionbike" },
+    { label: "Instagram", icon: "instagram.png", url: "https://www.instagram.com/aertsactionbike/" },
+    { label: "LinkedIn", icon: "linkedin.png", url: "https://www.linkedin.com/company/93168017/" }
   ];
   const confidentialityNotice = "* Dit e-mailbericht en alle documenten die ermee verzonden worden, "
     + "zijn vertrouwelijk en uitsluitend voor gebruik door de persoon of de onderneming waaraan ze geadresseerd zijn. "
@@ -59,13 +60,13 @@
       ? new URL("./assets/", location.href).href : rawAssets;
   }
 
-  function socialButtons() {
-    const style = bodyType + "display:inline-block;background-color:#edf3e8;border:solid #edf3e8;"
-      + "border-width:6px 9px;border-radius:4px;color:#245431;"
-      + "font-weight:bold;text-decoration:none;white-space:nowrap;";
-    return socialLinks.map(({ label, url }) =>
-      '<a href="' + url + '" style="' + style + '">' + label + '</a>'
-    ).join(" ");
+  function socialButtons(assets) {
+    const cells = socialLinks.map(({ label, icon, url }) =>
+      '<td style="padding:0 8px 0 0;"><a href="' + url + '" title="' + label + '" style="display:block;text-decoration:none;">'
+      + '<img src="' + escapeText(assets + icon) + '" alt="' + label + '" width="28" height="28" border="0" '
+      + 'style="display:block;width:28px;height:28px;border:0;"></a></td>'
+    ).join("");
+    return '<table ' + layout + ' style="border-collapse:collapse;"><tr>' + cells + '</tr></table>';
   }
 
   function seasonalBlock() {
@@ -102,7 +103,7 @@
       + (contact.length ? '<p style="' + zero + base + '">' + contact.join(' <span style="color:#70806f;"> · </span> ') + '</p>' : '')
       + '<p style="' + zero + base + '">' + shop.street + ', ' + shop.town + '</p>'
       + '<p style="' + zero + base + '"><a href="' + shop.website + '" style="' + linkStyle + '">www.aertsactionbike.be</a></p></td></tr>'
-      + '<tr><td style="' + font + 'padding:10px 0 0;line-height:36px;">' + socialButtons() + '</td></tr>'
+      + '<tr><td style="padding:10px 0 0;">' + socialButtons(assets) + '</td></tr>'
       + (season ? '<tr><td style="padding:13px 0 0;">' + seasonalBlock() + '</td></tr>' : '')
       + '<tr><td style="padding:12px 0 0;"><p style="' + zero + font
       + 'font-size:9pt;line-height:17px;mso-line-height-rule:at-least;font-style:italic;color:#566359;">'
