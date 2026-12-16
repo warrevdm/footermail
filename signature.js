@@ -74,12 +74,12 @@
     const text = bodyType + "color:#243b2b;";
     return '<table ' + layout + ' width="100%" style="width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;">'
       + '<tr><td valign="middle" bgcolor="#133428" style="background-color:#133428;padding:9px 6px 9px 14px;">'
-      + '<p style="' + zero + bodyType + 'color:#ffffff;font-weight:700;">' + winterTitle + '</p></td>'
+      + '<p style="' + zero + bodyType + 'color:#ffffff;font-weight:700;">' + greeting + '</p></td>'
       + '<td width="80" align="right" valign="bottom" bgcolor="#133428" style="width:80px;padding:0;background-color:#133428;line-height:0;">'
       + '<img src="' + escapeText(assets + "winterwiel.png") + '" alt="" role="presentation" width="80" height="89" '
       + 'style="display:block;width:80px;max-width:100%;height:auto;border:0;"></td></tr>'
       + '<tr><td colspan="2" bgcolor="#f0f4e9" style="border-left:4px solid #65b32e;background-color:#f0f4e9;padding:12px 14px;overflow-wrap:anywhere;">'
-      + '<p style="' + zero + bodyType + 'color:#173b28;font-weight:700;margin-bottom:5px;">' + greeting + '</p>'
+      + '<p style="' + zero + bodyType + 'color:#173b28;font-weight:700;margin-bottom:5px;">' + winterTitle + '</p>'
       + '<p style="' + zero + text + '">Donderdag 24 december 2026 sluiten we om <strong>14.00&nbsp;uur</strong>.</p>'
       + '<p style="' + zero + text + '">' + closure[1] + '</p>'
       + '<p style="' + zero + text + '"><strong>Dinsdag 5 januari 2027</strong> zijn we weer open.</p>'
@@ -123,7 +123,7 @@
       [profile.email, profile.phone].filter(Boolean).join(" · "),
       shop.street + ", " + shop.town, shop.website];
     lines.push("", ...socialLinks.map(({ label, url }) => label + " · " + url));
-    if (season) lines.push("", winterTitle, greeting, ...closure);
+    if (season) lines.push("", greeting, winterTitle, ...closure);
     lines.push("", confidentialityNotice);
     return lines.join("\n");
   }
